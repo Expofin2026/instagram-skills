@@ -1,0 +1,386 @@
+<title>Piano Reel Expofin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  /* Layout: columna de lectura con índice lateral fijo en escritorio; una sola columna en móvil. */
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#0e1a22; --muted:#5a6b77; --line:#dde4e8;
+  --accent:#0b8fc7; --accent-ink:#ffffff; --accent-soft:#e3f3fb; --warn:#a15c00; --warn-soft:#fff3df;
+  --display:'Archivo',Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1116; --surface:#111c23; --ink:#e8f0f4; --muted:#93a6b3; --line:#22323c;
+  --accent:#3cbdf0; --accent-ink:#04121a; --accent-soft:#0f2c3a; --warn:#f0b04c; --warn-soft:#2c2213; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1116; --surface:#111c23; --ink:#e8f0f4; --muted:#93a6b3; --line:#22323c;
+  --accent:#3cbdf0; --accent-ink:#04121a; --accent-soft:#0f2c3a; --warn:#f0b04c; --warn-soft:#2c2213; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:6px 0;border-left:2px solid var(--line);padding-left:12px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);border-color:var(--accent)}
+nav.toc .grp{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+main{min-width:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.02em;font-weight:800}
+h2{font-size:30px;letter-spacing:-.01em;font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin-top:14px}
+section{padding-top:56px;scroll-margin-top:24px}
+p{max-width:68ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.find{display:grid;gap:14px;margin-top:18px}
+.find div{border-top:1px solid var(--line);padding-top:14px}
+.reel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:22px}
+.reel-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.reel-head h2{margin:0;font-size:28px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.meta{font-size:14px;color:var(--muted)}
+.hook{margin-top:18px;padding:18px;border-radius:10px;background:var(--accent);color:var(--accent-ink)}
+.hook .q{font-family:var(--display);font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.2}
+.hook .s{font-size:13px;margin-top:6px;opacity:.9}
+.alts{font-size:14px;color:var(--muted);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.grid2>div{min-width:0}
+ul.why{padding-left:18px;margin:8px 0 0}ul.why li{margin-bottom:8px}
+.script{font-family:var(--body);margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.beat{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.beat:first-child{border-top:0}
+.beat .t{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.beat.hk{background:var(--accent-soft)}
+.cards{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cards span{font-family:var(--display);font-weight:800;font-size:13px;border:1.5px solid var(--ink);border-radius:6px;padding:4px 8px;letter-spacing:.02em}
+pre.cap{white-space:pre-wrap;font-family:var(--body);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0 0}
+.check{background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:18px;font-size:14px}
+.check b{color:var(--warn)}
+.kpi{margin-top:12px;font-size:14px}
+button.copy{font:600 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+button.copy:focus-visible,nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.cal{display:grid;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.cal div{display:grid;grid-template-columns:72px 110px minmax(0,1fr);gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:15px}
+.cal div:first-child{border-top:0}
+.cal .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.cal .k{font-weight:700}
+.cal .reel .k{color:var(--accent)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.idea .f{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.idea q{font-style:italic;display:block}
+.idea .w{font-size:14px;color:var(--muted)}
+.covers{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.covers figure{margin:0;width:220px;max-width:100%}
+.covers img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.covers figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+ol.steps li{margin-bottom:8px}
+table.src{border-collapse:collapse;font-size:14px;width:100%}
+table.src td,table.src th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl{overflow-x:auto}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;display:none}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.cal div{grid-template-columns:58px minmax(0,1fr)}.cal .v{grid-column:2}.reel{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <div class="grp">Plan</div><a href="#porque">Por qué</a><a href="#calendario">Calendario</a>
+  <div class="grp">5 reels</div><a href='#r1'>1. Semi-solida, ve lo diciamo noi</a><a href='#r2'>2. Blackout: tutta la via al buio</a><a href='#r3'>3. Il prezzo che nessuno dice</a><a href='#r4'>4. 3 posti dove non mettere la batteria</a><a href='#r5'>5. Conto Termico 3.0: il 65%</a>
+  <div class="grp">Más</div><a href="#carruseles">Carruseles</a><a href="#ideas">Banco de ideas</a><a href="#antes">Antes de empezar</a><a href="#medir">Cómo medimos</a>
+</nav>
+<main>
+<header>
+  <div class="eyebrow">Expofin E.S.Co. · Instagram @expofin_enjoyfuture · diciembre 2026</div>
+  <h1>5 reels para empezar, y por qué estos</h1>
+  <p class="lede">Qué vamos a publicar, cómo lo grabamos y qué datos lo justifican. Los guiones y captions están en italiano, listos para copiar; las explicaciones, en español.</p>
+</header>
+
+<section id="porque">
+  <div class="eyebrow">El análisis</div><h2>Qué nos dicen los datos</h2>
+  <div class="stats">
+    <div class="stat"><b>600</b><span>vistas medianas por vídeo en YouTube en 2026 (24 vídeos)</span></div>
+    <div class="stat"><b>0,04–0,3</b><span>"me gusta" por 1.000 vistas en los vídeos de más de 100.000: vistas de anuncios, no de comunidad</span></div>
+    <div class="stat"><b>4,6x</b><span>el Short del apagón, el mejor resultado orgánico del canal</span></div>
+    <div class="stat"><b>38/100</b><span>puntuación del perfil de Instagram según la plantilla de ig-profile</span></div>
+  </div>
+  <div class="find">
+    <div><h3>1. El público quiere dos cosas: el precio y no quedarse a oscuras.</h3><p>El vídeo “Quanto costa installarle?” es el único grande con conversación real (323 “me gusta”, 49 comentarios). El tema apagón es el mejor orgánico.</p></div>
+    <div><h3>2. Ninguno de vuestros vídeos tiene gancho en los 3 primeros segundos.</h3><p>Empiezan con música, “Buongiorno a tutti” o “Noi di Expofin siamo una ESCo atipica”. Los 5 reels nuevos empiezan con la frase que decide si alguien se queda.</p></div>
+    <div><h3>3. En el nicho ganan los ganchos con situación concreta, dinero o fecha.</h3><p>Analizamos 36 Shorts de 12 canales italianos de fotovoltaico. Los que más superan a su canal hablan a una persona concreta (“Se vivi in Friuli…”) o ponen dinero en la frase (“Compreresti una macchina da €10.000…”). Pierden los que solo nombran el tema.</p></div>
+    <div><h3>4. Hay un problema de credibilidad que hay que resolver primero.</h3><p>“Stato solido” frente a “semi-solido”, cinco cifras de ciclos distintas y comentarios elogiosos que el público reconoce como internos. Por eso el primer reel lo aborda de frente.</p></div>
+  </div>
+</section>
+
+<section id="calendario">
+  <div class="eyebrow">Dos semanas</div><h2>Calendario</h2>
+  <p>Reels a las 19:30 (público particular, después del trabajo), salvo el del Conto Termico, a las 8:00 para empresas. Historias todos los días (ver 08-historias-semana1.md). Cada reel se sube también como Short a YouTube el mismo día.</p>
+  <div class="cal"><div class='setup'><span class='d'>Lun 7</span><span class='k'>Perfil</span><span class='v'>Aplicar nombre, bio, enlace e historias destacadas. Responder comentarios pendientes.</span></div><div class='reel'><span class='d'>Mar 8</span><span class='k'>Reel 1</span><span class='v'>Semi-solida, ve lo diciamo noi · 19:30</span></div><div class='story'><span class='d'>Mie 9</span><span class='k'>Historias</span><span class='v'>Encuesta: ¿has tenido un apagón en casa?</span></div><div class='reel'><span class='d'>Jue 10</span><span class='k'>Reel 2</span><span class='v'>Blackout · 19:30</span></div><div class='carousel'><span class='d'>Vie 11</span><span class='k'>Carrusel 1</span><span class='v'>Quanti kWh ti servono? · 19:00</span></div><div class='reel'><span class='d'>Dom 13</span><span class='k'>Reel 3</span><span class='v'>Il prezzo che nessuno dice · 18:30 · fijar</span></div><div class='reel'><span class='d'>Mar 15</span><span class='k'>Reel 4</span><span class='v'>3 posti dove non mettere la batteria · 19:30</span></div><div class='reel'><span class='d'>Jue 17</span><span class='k'>Reel 5</span><span class='v'>Conto Termico 3.0 · 8:00 · también en LinkedIn</span></div><div class='carousel'><span class='d'>Vie 18</span><span class='k'>Carrusel 2</span><span class='v'>15.520 cicli contro 6.550 · 19:00</span></div><div class='setup'><span class='d'>Dom 20</span><span class='k'>Revisión</span><span class='v'>Capturas de estadísticas → nueva auditoría con ig-audit</span></div></div>
+</section>
+
+<section id="reels">
+  <div class="eyebrow">Lo que vamos a publicar</div><h2>Los 5 reels</h2>
+  <p>Todos duran entre 33 y 37 segundos y siguen la estructura de la skill ig-reel: gancho en 0–2 s, por qué importa, una idea por frase, una sola petición al final y una última frase que repite el gancho para que el vídeo se vuelva a ver. Revisados con beats.py, hookscore.py, detect.py y caption.py.</p>
+  
+<article class="reel" id="r1">
+  <div class="reel-head">
+    <div><div class="eyebrow">Reel 1 · Opinión</div><h2>Semi-solida, ve lo diciamo noi</h2></div>
+    <div class="meta">Mar 8 dic · 19:30 · 32 s · 12 frases</div>
+  </div>
+  <div class="hook"><div class="q">“Expofin Solid Power non è allo stato solido.”</div>
+    <div class="s">Gancho elegido · hookscore 80 STRONG (medido en su traducción al inglés)</div></div>
+  <div class="alts">Descartados: “Solid Power è un&#x27;etichetta attira fessi. Ci avete scritto così.” (≈51) · “Stato solido o semi-solido? La risposta onesta in 30 secondi.” (≈49)</div>
+  <div class="grid2">
+    <div><h3>Por qué lo publicamos</h3><ul class="why"><li>Es la crítica más repetida en vuestros comentarios de YouTube (&quot;SEMI?&quot;, &quot;attira fessi&quot;, &quot;LFP con elettrolita gelificato&quot;).</li><li>El propio Matteo Valenza dice en el vídeo de FAQ (161.000 vistas) que &quot;è più corretto dire semi-solido&quot;. Si lo dice él y no vosotros, parece que escondéis algo.</li><li>Va primero porque quita el argumento a los críticos antes de hablar de precio. Un gancho que contradice lo esperado (&quot;non è…&quot;, &quot;ve lo diciamo noi&quot;) es la forma que mejor puntúa en hookscore: 80 STRONG.</li></ul>
+      <h3 style="margin-top:18px">Cómo lo grabamos</h3><ul class="why"><li><b>Quién:</b> un técnico de Expofin a cámara, con bata o polo de la empresa. Mejor alguien del equipo que un actor.</li><li><b>Dónde:</b> sala técnica o laboratorio, con un módulo abierto o una celda en la mano.</li><li><b>Planos:</b> primer plano de la etiqueta "Solid Power" en el segundo 0; animación simple de cristales en "dendriti"; si tenéis vídeo del test del clavo, 2 segundos de él.</li><li><b>Condición:</b> las 2 frases sobre el nombre solo si la dirección aprueba el cambio. Si no, se quitan y el reel queda en unos 27 segundos.</li></ul></div>
+    <div><div class="row" style="margin-top:0"><h3>Guion (italiano)</h3>
+      <button class="copy" data-target="s-r1" data-label="Copiar guion">Copiar guion</button></div>
+      <div class="script"><div class='beat hk'><span class='t'>0:00.0</span><span>Expofin Solid Power non è allo stato solido.</span></div><div class='beat'><span class='t'>0:02.6</span><span>Ve lo diciamo noi.</span></div><div class='beat'><span class='t'>0:04.1</span><span>È semi-solida.</span></div><div class='beat'><span class='t'>0:04.5</span><span>Elettrolita in parte in gel. Anodo in grafite e grafene.</span></div><div class='beat'><span class='t'>0:08.2</span><span>Risultato: scalda molto meno.</span></div><div class='beat'><span class='t'>0:09.8</span><span>Meno calore vuol dire meno dendriti, quei piccoli cristalli che col tempo si formano dentro le batterie al litio e le consumano.</span></div><div class='beat'><span class='t'>0:18.0</span><span>Test del chiodo: niente fiamme.</span></div><div class='beat'><span class='t'>0:19.9</span><span>Test di durata: 15.520 cicli al 72%.</span></div><div class='beat'><span class='t'>0:22.9</span><span>Il nome Solid Power ha confuso, lo sappiamo.</span></div><div class='beat'><span class='t'>0:25.9</span><span>Da oggi la chiamiamo semi-solida.</span></div><div class='beat'><span class='t'>0:27.8</span><span>Altre domande tecniche? Scrivile qui sotto.</span></div><div class='beat'><span class='t'>0:30.0</span><span>Semi-solida, non solida. Adesso sai perché.</span></div></div><pre id="s-r1" hidden>Expofin Solid Power non è allo stato solido.
+Ve lo diciamo noi.
+È semi-solida.
+Elettrolita in parte in gel. Anodo in grafite e grafene.
+Risultato: scalda molto meno.
+Meno calore vuol dire meno dendriti, quei piccoli cristalli che col tempo si formano dentro le batterie al litio e le consumano.
+Test del chiodo: niente fiamme.
+Test di durata: 15.520 cicli al 72%.
+Il nome Solid Power ha confuso, lo sappiamo.
+Da oggi la chiamiamo semi-solida.
+Altre domande tecniche? Scrivile qui sotto.
+Semi-solida, non solida. Adesso sai perché.</pre>
+      <h3 style="margin-top:18px">Texto en pantalla</h3>
+      <div class="cards"><span>NON È ALLO STATO SOLIDO</span><span>È SEMI-SOLIDA</span><span>GEL + GRAFENE</span><span>SCALDA MENO</span><span>MENO DENDRITI</span><span>TEST DEL CHIODO: 0 FIAMME</span><span>15.520 CICLI · 72%</span><span>SCRIVI LA TUA DOMANDA</span></div></div>
+  </div>
+  <div class="row"><h3>Caption</h3><button class="copy" data-target="c-r1" data-label="Copiar caption">Copiar caption</button></div>
+  <pre class="cap" id="c-r1">Scrivi la tua domanda tecnica nei commenti: le migliori diventano il prossimo video.
+
+Expofin Solid Power non è una batteria allo stato solido. È semi-solida: parte dell&#x27;elettrolita è in gel e l&#x27;anodo è in grafite e grafene. Scalda meno di una batteria al litio tradizionale, e da questo dipendono sicurezza e durata.
+
+Ce lo avete chiesto in tanti, ed era giusto chiarirlo.
+
+Batteria semi-solida, batteria al grafene, accumulo per fotovoltaico.
+
+#batteriasemisolida #grafene #fotovoltaico</pre>
+  <div class="kpi"><b>Palabra clave:</b> tu pregunta técnica · <b>Qué medimos:</b> Comentarios con preguntas técnicas y tono de los comentarios (menos ataques). Objetivo: más de 10 preguntas reales.</div>
+  <div class="check"><b>Antes de publicar:</b> Aprobación del mensaje &quot;semi-solida&quot; (07-mensaje-tecnico-y-web.md) · Vídeo o foto real del test del clavo, si existe · Documento de test EFS 314 disponible para quien lo pida</div>
+</article>
+<article class="reel" id="r2">
+  <div class="reel-head">
+    <div><div class="eyebrow">Reel 2 · Prueba</div><h2>Blackout: tutta la via al buio</h2></div>
+    <div class="meta">Jue 10 dic · 19:30 · 34 s · 13 frases</div>
+  </div>
+  <div class="hook"><div class="q">“7:30. Corrente staccata in tutta la via.”</div>
+    <div class="s">Gancho elegido · hookscore 59,8 OK (medido en su traducción al inglés)</div></div>
+  <div class="alts">Descartados: “Tutta la via al buio. Tranne una casa.” (56,0) · “Se domani salta la luce, cosa resta acceso a casa tua?” (bajo)</div>
+  <div class="grid2">
+    <div><h3>Por qué lo publicamos</h3><ul class="why"><li>Es vuestro mejor tema orgánico: el Short &quot;Tutta la via senza corrente…&quot; hizo 2.765 vistas, 4,6 veces la mediana del canal (600).</li><li>Ya existe la portada &quot;AL BUIO… MA QUESTA CASA NO&quot; en la cuadrícula: este reel la convierte en una historia con gancho en el segundo 0.</li><li>En el nicho, los ganchos de noticia concreta (hora, fecha, aviso real) están entre los que más superan a su canal (Il Sole in Tasca: 35x–56x).</li></ul>
+      <h3 style="margin-top:18px">Cómo lo grabamos</h3><ul class="why"><li><b>Material:</b> reutilizad lo grabado el 14 de octubre (calle a oscuras, aviso de e-distribuzione, casa iluminada). No hace falta volver a grabar todo.</li><li><b>Voz:</b> voz en off sobre las imágenes y a cámara solo en la sala técnica.</li><li><b>Sonido:</b> dejad 1 segundo de silencio real junto a la batería en "Senti? Niente ventole".</li><li><b>Cuidado:</b> no mostréis lecturas de potencia del inversor que no cuadren con lo encendido; un comentarista ya lo cuestionó.</li></ul></div>
+    <div><div class="row" style="margin-top:0"><h3>Guion (italiano)</h3>
+      <button class="copy" data-target="s-r2" data-label="Copiar guion">Copiar guion</button></div>
+      <div class="script"><div class='beat hk'><span class='t'>0:00.0</span><span>7:30. Corrente staccata in tutta la via.</span></div><div class='beat'><span class='t'>0:03.0</span><span>Una sola casa è rimasta accesa.</span></div><div class='beat'><span class='t'>0:04.9</span><span>L&#x27;avviso di e-distribuzione diceva fino alle 14, e qui dentro per tutta la mattina nessuno si è accorto di niente.</span></div><div class='beat'><span class='t'>0:12.0</span><span>Questa.</span></div><div class='beat'><span class='t'>0:12.4</span><span>Nel locale tecnico: due batterie da 10 kWh.</span></div><div class='beat'><span class='t'>0:15.4</span><span>La rete salta, la casa va in backup. Da sola.</span></div><div class='beat'><span class='t'>0:19.1</span><span>Luci accese. Frigo acceso.</span></div><div class='beat'><span class='t'>0:20.6</span><span>{{elettrodomestico acceso nel video}} acceso.</span></div><div class='beat'><span class='t'>0:22.5</span><span>Senti? Niente ventole. Silenzio.</span></div><div class='beat'><span class='t'>0:24.0</span><span>Batteria semi-solida, anodo in grafene.</span></div><div class='beat'><span class='t'>0:25.9</span><span>Scalda poco. Per questo dura.</span></div><div class='beat'><span class='t'>0:27.8</span><span>Quanti kWh servono a te? Scrivi BLACKOUT.</span></div><div class='beat'><span class='t'>0:30.4</span><span>La prossima volta che staccano la corrente, resti acceso.</span></div></div><pre id="s-r2" hidden>7:30. Corrente staccata in tutta la via.
+Una sola casa è rimasta accesa.
+L&#x27;avviso di e-distribuzione diceva fino alle 14, e qui dentro per tutta la mattina nessuno si è accorto di niente.
+Questa.
+Nel locale tecnico: due batterie da 10 kWh.
+La rete salta, la casa va in backup. Da sola.
+Luci accese. Frigo acceso.
+{{elettrodomestico acceso nel video}} acceso.
+Senti? Niente ventole. Silenzio.
+Batteria semi-solida, anodo in grafene.
+Scalda poco. Per questo dura.
+Quanti kWh servono a te? Scrivi BLACKOUT.
+La prossima volta che staccano la corrente, resti acceso.</pre>
+      <h3 style="margin-top:18px">Texto en pantalla</h3>
+      <div class="cards"><span>7:30 · CORRENTE STACCATA</span><span>UNA CASA ACCESA</span><span>FINO ALLE 14</span><span>2 × 10 kWh</span><span>BACKUP AUTOMATICO</span><span>LUCI · FRIGO · {{…}}</span><span>ZERO VENTOLE</span><span>SCRIVI &quot;BLACKOUT&quot;</span></div></div>
+  </div>
+  <div class="row"><h3>Caption</h3><button class="copy" data-target="c-r2" data-label="Copiar caption">Copiar caption</button></div>
+  <pre class="cap" id="c-r2">Scrivi BLACKOUT nei commenti e ti diciamo quanti kWh servono per tenere accesa casa tua.
+
+Il 14 ottobre e-distribuzione ha staccato la corrente in tutta la via per lavori. In questa casa nessuno se n&#x27;è accorto: due batterie da 10 kWh con fotovoltaico, backup automatico.
+
+Batteria per fotovoltaico semi-solida con anodo in grafene, di Expofin. Niente ventole, temperatura bassa, pensata per durare.
+
+Accumulo fotovoltaico, backup per blackout, batteria per casa.
+
+#fotovoltaico #accumuloenergetico #blackout</pre>
+  <div class="kpi"><b>Palabra clave:</b> BLACKOUT · <b>Qué medimos:</b> Compartidos y mensajes privados con BLACKOUT. Objetivo: superar 4,6 veces la mediana, como el Short.</div>
+  <div class="check"><b>Antes de publicar:</b> Horario exacto del aviso de e-distribuzione · Qué electrodoméstico aparece encendido ({{…}}) · Permiso del propietario de la casa</div>
+</article>
+<article class="reel" id="r3">
+  <div class="reel-head">
+    <div><div class="eyebrow">Reel 3 · Oferta</div><h2>Il prezzo che nessuno dice</h2></div>
+    <div class="meta">Dom 13 dic · 18:30 · 37 s · 12 frases</div>
+  </div>
+  <div class="hook"><div class="q">“Il prezzo che nessuno dice: 16-18 mila euro.”</div>
+    <div class="s">Gancho elegido · hookscore 61,2 OK (medido en su traducción al inglés)</div></div>
+  <div class="alts">Descartados: “Compreresti una batteria che dura la metà solo perché costa meno?” (56,8) · “16-18 mila euro per fotovoltaico e batteria. Ci avete scritto: troppo.” (51,7)</div>
+  <div class="grid2">
+    <div><h3>Por qué lo publicamos</h3><ul class="why"><li>&quot;Quanto costa installarle?&quot; es el único vídeo grande con conversación real: 47.954 vistas, 323 &quot;me gusta&quot; y 49 comentarios. El precio es lo que la gente quiere saber.</li><li>La objeción número 1 en los comentarios es &quot;16–18 mil es demasiado, un LFP cuesta unos 10 mil&quot;. Responderla de frente con datos da más confianza que esquivarla.</li><li>En el nicho, los ganchos de dinero (&quot;Compreresti una macchina da €10.000…&quot;) superan 9 veces a su canal.</li></ul>
+      <h3 style="margin-top:18px">Cómo lo grabamos</h3><ul class="why"><li><b>Quién:</b> el responsable comercial, a cámara, sentado y tranquilo. Tono de "os enseño las cuentas", no de venta.</li><li><b>Plano clave:</b> captura de un comentario crítico real en pantalla, sin el nombre del autor.</li><li><b>Gráfico:</b> dos barras (6.550 frente a 15.520) que crecen en pantalla. Se pueden reutilizar las diapositivas del carrusel 2.</li><li><b>Fijar:</b> este reel va en la segunda posición fijada del perfil.</li></ul></div>
+    <div><div class="row" style="margin-top:0"><h3>Guion (italiano)</h3>
+      <button class="copy" data-target="s-r3" data-label="Copiar guion">Copiar guion</button></div>
+      <div class="script"><div class='beat hk'><span class='t'>0:00.0</span><span>Il prezzo che nessuno dice: 16-18 mila euro.</span></div><div class='beat'><span class='t'>0:03.0</span><span>Chiavi in mano: 6,5 kWp e batteria da 10 kWh.</span></div><div class='beat'><span class='t'>0:06.8</span><span>Pratiche e allaccio compresi.</span></div><div class='beat'><span class='t'>0:08.2</span><span>Ci avete scritto: troppo. Facciamo i conti.</span></div><div class='beat'><span class='t'>0:10.9</span><span>Cella al litio LFP, nel test: 6.550 cicli.</span></div><div class='beat'><span class='t'>0:14.2</span><span>La nostra cella, stesso test: 15.520 cicli.</span></div><div class='beat'><span class='t'>0:17.2</span><span>Stessa capacità residua: 72%.</span></div><div class='beat'><span class='t'>0:18.8</span><span>Più del doppio dei cicli.</span></div><div class='beat'><span class='t'>0:20.6</span><span>Quindi la domanda giusta non è quanto costa all&#x27;inizio, ma quanto ti costa ogni volta che la carichi e la scarichi.</span></div><div class='beat'><span class='t'>0:28.1</span><span>{{prezzo batteria}} diviso 15.520: {{euro}} a ciclo.</span></div><div class='beat'><span class='t'>0:31.1</span><span>Vuoi il conto sui tuoi consumi? Scrivi CONTI.</span></div><div class='beat'><span class='t'>0:34.1</span><span>Poi decidi tu se il prezzo è troppo.</span></div></div><pre id="s-r3" hidden>Il prezzo che nessuno dice: 16-18 mila euro.
+Chiavi in mano: 6,5 kWp e batteria da 10 kWh.
+Pratiche e allaccio compresi.
+Ci avete scritto: troppo. Facciamo i conti.
+Cella al litio LFP, nel test: 6.550 cicli.
+La nostra cella, stesso test: 15.520 cicli.
+Stessa capacità residua: 72%.
+Più del doppio dei cicli.
+Quindi la domanda giusta non è quanto costa all&#x27;inizio, ma quanto ti costa ogni volta che la carichi e la scarichi.
+{{prezzo batteria}} diviso 15.520: {{euro}} a ciclo.
+Vuoi il conto sui tuoi consumi? Scrivi CONTI.
+Poi decidi tu se il prezzo è troppo.</pre>
+      <h3 style="margin-top:18px">Texto en pantalla</h3>
+      <div class="cards"><span>16-18.000 € CHIAVI IN MANO</span><span>6,5 kWp + 10 kWh</span><span>&quot;TROPPO?&quot;</span><span>LFP: 6.550 CICLI</span><span>NOI: 15.520 CICLI</span><span>72% IN ENTRAMBI</span><span>COSTO PER CICLO</span><span>SCRIVI &quot;CONTI&quot;</span></div></div>
+  </div>
+  <div class="row"><h3>Caption</h3><button class="copy" data-target="c-r3" data-label="Copiar caption">Copiar caption</button></div>
+  <pre class="cap" id="c-r3">Scrivi CONTI nei commenti e facciamo il calcolo sui tuoi consumi reali.
+
+16-18 mila euro chiavi in mano per 6,5 kWp e 10 kWh di accumulo, pratiche e allaccio compresi. Sotto i nostri video ci avete scritto che è troppo, quindi mettiamo i numeri sul tavolo.
+
+Nel test di durata la nostra cella semi-solida ha fatto 15.520 cicli al 72% di capacità. Una cella LFP nello stesso test: 6.550 cicli.
+
+Prezzo fotovoltaico con batteria, costo accumulo, quanto costa una batteria per casa.
+
+#fotovoltaico #batteriafotovoltaico #accumuloenergetico</pre>
+  <div class="kpi"><b>Palabra clave:</b> CONTI · <b>Qué medimos:</b> Mensajes privados con CONTI y solicitudes de presupuesto. Es el reel de conversión.</div>
+  <div class="check"><b>Antes de publicar:</b> {{prezzo batteria}} y {{euro}} por ciclo con cifras reales · Que 16–18 mil sigue siendo el precio vigente · Documento de test listo para quien lo pida</div>
+</article>
+<article class="reel" id="r4">
+  <div class="reel-head">
+    <div><div class="eyebrow">Reel 4 · Enseñar</div><h2>3 posti dove non mettere la batteria</h2></div>
+    <div class="meta">Mar 15 dic · 19:30 · 38 s · 13 frases</div>
+  </div>
+  <div class="hook"><div class="q">“3 posti dove non mettere mai batteria e inverter.”</div>
+    <div class="s">Gancho elegido · hookscore 85,6 STRONG (medido en su traducción al inglés)</div></div>
+  <div class="alts">Descartados: “Hai l&#x27;inverter in sottotetto? Spostalo.” (62,2) · “Una batteria al litio che prende fuoco non si spegne.” (54,6)</div>
+  <div class="grid2">
+    <div><h3>Por qué lo publicamos</h3><ul class="why"><li>Sale de vuestro propio material: la conferencia &quot;FER e sicurezza negli impianti fotovoltaici&quot; (27 min) solo tuvo 379 vistas. El contenido es bueno, pero estaba enterrado.</li><li>El técnico antincendios dice: inverter nunca en el sottotetto, ni en un sgabuzzino cerrado, ni en la sala de la caldera; una batería de litio en llamas no se apaga hasta que se consume; hace falta un seccionamiento neto para los bomberos.</li><li>Es el gancho con mejor puntuación de los cinco (85,6 STRONG) y tiene forma de lista numerada, que se guarda y se comparte. La seguridad es vuestro argumento diferencial frente al litio.</li></ul>
+      <h3 style="margin-top:18px">Cómo lo grabamos</h3><ul class="why"><li><b>Formato:</b> "tour" con 3 paradas reales: un sottotetto, un trastero cerrado y una sala de caldera (vale una casa de cliente o una de muestra). Un dedo señalando y una X roja en cada sitio.</li><li><b>Inserto:</b> 3 segundos del ponente de la conferencia (vídeo gJ3cFBlXQPg) diciendo la frase sobre el litio, con su permiso.</li><li><b>Cierre:</b> la batería Expofin instalada en un sitio correcto, ventilado y accesible.</li></ul></div>
+    <div><div class="row" style="margin-top:0"><h3>Guion (italiano)</h3>
+      <button class="copy" data-target="s-r4" data-label="Copiar guion">Copiar guion</button></div>
+      <div class="script"><div class='beat hk'><span class='t'>0:00.0</span><span>3 posti dove non mettere mai batteria e inverter.</span></div><div class='beat'><span class='t'>0:03.4</span><span>Ce li ha elencati un tecnico antincendio al nostro convegno.</span></div><div class='beat'><span class='t'>0:07.1</span><span>Uno: il sottotetto.</span></div><div class='beat'><span class='t'>0:08.2</span><span>D&#x27;estate è un forno, e i vigili del fuoco lì non arrivano.</span></div><div class='beat'><span class='t'>0:12.4</span><span>Due: lo sgabuzzino chiuso.</span></div><div class='beat'><span class='t'>0:13.9</span><span>Tre: il locale della caldaia.</span></div><div class='beat'><span class='t'>0:15.8</span><span>E perché tanta attenzione alla batteria?</span></div><div class='beat'><span class='t'>0:18.0</span><span>Una batteria al litio che prende fuoco, ci ha detto, non si spegne finché non ha bruciato tutto.</span></div><div class='beat'><span class='t'>0:24.8</span><span>Per questo serve un sezionamento netto.</span></div><div class='beat'><span class='t'>0:27.0</span><span>Così i vigili possono intervenire.</span></div><div class='beat'><span class='t'>0:28.9</span><span>Le nostre semi-solide scaldano poco. Zero ventole.</span></div><div class='beat'><span class='t'>0:31.5</span><span>Dove hai messo i tuoi? Scrivi DOVE.</span></div><div class='beat'><span class='t'>0:34.1</span><span>Se la risposta è uno di questi 3 posti, spostali.</span></div></div><pre id="s-r4" hidden>3 posti dove non mettere mai batteria e inverter.
+Ce li ha elencati un tecnico antincendio al nostro convegno.
+Uno: il sottotetto.
+D&#x27;estate è un forno, e i vigili del fuoco lì non arrivano.
+Due: lo sgabuzzino chiuso.
+Tre: il locale della caldaia.
+E perché tanta attenzione alla batteria?
+Una batteria al litio che prende fuoco, ci ha detto, non si spegne finché non ha bruciato tutto.
+Per questo serve un sezionamento netto.
+Così i vigili possono intervenire.
+Le nostre semi-solide scaldano poco. Zero ventole.
+Dove hai messo i tuoi? Scrivi DOVE.
+Se la risposta è uno di questi 3 posti, spostali.</pre>
+      <h3 style="margin-top:18px">Texto en pantalla</h3>
+      <div class="cards"><span>3 POSTI DA EVITARE</span><span>1 · SOTTOTETTO</span><span>2 · SGABUZZINO</span><span>3 · LOCALE CALDAIA</span><span>IL LITIO NON SI SPEGNE</span><span>SEZIONAMENTO NETTO</span><span>ZERO VENTOLE</span><span>SCRIVI &quot;DOVE&quot;</span></div></div>
+  </div>
+  <div class="row"><h3>Caption</h3><button class="copy" data-target="c-r4" data-label="Copiar caption">Copiar caption</button></div>
+  <pre class="cap" id="c-r4">Scrivi DOVE nei commenti e dicci dove hai installato batteria e inverter: ti diciamo se va bene.
+
+Sottotetto, sgabuzzino chiuso, locale caldaia. Sono i tre posti che un tecnico antincendio ci ha detto di evitare durante il nostro convegno su FER e sicurezza degli impianti fotovoltaici.
+
+Il motivo è semplice: il calore e l&#x27;accesso. Se succede qualcosa, i vigili del fuoco devono poter arrivare e sezionare l&#x27;impianto.
+
+Sicurezza impianto fotovoltaico, dove installare inverter, batteria fotovoltaico antincendio.
+
+#fotovoltaico #sicurezza #accumuloenergetico</pre>
+  <div class="kpi"><b>Palabra clave:</b> DOVE · <b>Qué medimos:</b> Guardados y compartidos (es contenido útil). Comentarios DOVE: cada uno es un posible cliente con instalación existente.</div>
+  <div class="check"><b>Antes de publicar:</b> Permiso del ponente para usar su fragmento · Que la instalación del cierre cumple la circular de los Vigili del Fuoco · Revisión de un técnico antes de publicar</div>
+</article>
+<article class="reel" id="r5">
+  <div class="reel-head">
+    <div><div class="eyebrow">Reel 5 · Enseñar / B2B</div><h2>Conto Termico 3.0: il 65%</h2></div>
+    <div class="meta">Jue 17 dic · 8:00 · 35 s · 10 frases</div>
+  </div>
+  <div class="hook"><div class="q">“Il 65% del Conto Termico non è uno sconto.”</div>
+    <div class="s">Gancho elegido · hookscore 78,7 STRONG (medido en su traducción al inglés)</div></div>
+  <div class="alts">Descartados: “Conto Termico 3.0: fino al 65%. Ma un errore te lo fa restituire doppio.” (70,9) · “Se hai già preso una detrazione, il Conto Termico 3.0 può non spettarti.” (70,9)</div>
+  <div class="grid2">
+    <div><h3>Por qué lo publicamos</h3><ul class="why"><li>Recicla la conferencia &quot;Fotovoltaico e Conto Termico 3.0&quot; (57 min, 572 vistas). La web ya promete &quot;fino al 65% di contributi a fondo perduto&quot; y aquí lo convertimos en 35 segundos.</li><li>Abre la segunda línea de negocio (empresas, condominios, PA), que hoy no tiene contenido corto.</li><li>Forma &quot;dinero + aviso&quot;: en el nicho, los vídeos de ayudas con fecha o requisito (&quot;quanto tempo ti rimane per i contributi&quot;) superan 50 veces a su canal.</li></ul>
+      <h3 style="margin-top:18px">Cómo lo grabamos</h3><ul class="why"><li><b>Quién:</b> el consultor de incentivos de Expofin, a cámara, en la oficina.</li><li><b>Hora:</b> 8:00 de la mañana, porque el público son empresas y administradores. Es la excepción a las 19:30.</li><li><b>Plano:</b> mano marcando con un rotulador los 3 errores en una pizarra o en una hoja.</li><li><b>También para LinkedIn:</b> súbelo igual en la página de empresa de Expofin.</li></ul></div>
+    <div><div class="row" style="margin-top:0"><h3>Guion (italiano)</h3>
+      <button class="copy" data-target="s-r5" data-label="Copiar guion">Copiar guion</button></div>
+      <div class="script"><div class='beat hk'><span class='t'>0:00.0</span><span>Il 65% del Conto Termico non è uno sconto.</span></div><div class='beat'><span class='t'>0:03.0</span><span>È un contributo a fondo perduto che arriva sul conto.</span></div><div class='beat'><span class='t'>0:06.4</span><span>Non un credito d&#x27;imposta come il superbonus.</span></div><div class='beat'><span class='t'>0:09.0</span><span>Ma ci sono 3 errori che te lo fanno perdere.</span></div><div class='beat'><span class='t'>0:12.8</span><span>Uno: hai già preso una detrazione per lo stesso intervento.</span></div><div class='beat'><span class='t'>0:16.5</span><span>Due: la ditta che installa non ha i requisiti, e attenzione, perché la verifica tocca anche a te che firmi la richiesta.</span></div><div class='beat'><span class='t'>0:24.8</span><span>Tre: documenti incompleti.</span></div><div class='beat'><span class='t'>0:25.9</span><span>Se ti contestano qualcosa, rischi di restituire il doppio.</span></div><div class='beat'><span class='t'>0:29.2</span><span>Azienda, condominio o ente? Scrivi 65 nei commenti.</span></div><div class='beat'><span class='t'>0:32.2</span><span>Ti diciamo se il 65% ti spetta.</span></div></div><pre id="s-r5" hidden>Il 65% del Conto Termico non è uno sconto.
+È un contributo a fondo perduto che arriva sul conto.
+Non un credito d&#x27;imposta come il superbonus.
+Ma ci sono 3 errori che te lo fanno perdere.
+Uno: hai già preso una detrazione per lo stesso intervento.
+Due: la ditta che installa non ha i requisiti, e attenzione, perché la verifica tocca anche a te che firmi la richiesta.
+Tre: documenti incompleti.
+Se ti contestano qualcosa, rischi di restituire il doppio.
+Azienda, condominio o ente? Scrivi 65 nei commenti.
+Ti diciamo se il 65% ti spetta.</pre>
+      <h3 style="margin-top:18px">Texto en pantalla</h3>
+      <div class="cards"><span>65% ≠ SCONTO</span><span>CONTRIBUTO SUL CONTO</span><span>3 ERRORI</span><span>1 · DETRAZIONE GIÀ PRESA</span><span>2 · DITTA SENZA REQUISITI</span><span>3 · DOCUMENTI INCOMPLETI</span><span>RESTITUISCI IL DOPPIO</span><span>SCRIVI &quot;65&quot;</span></div></div>
+  </div>
+  <div class="row"><h3>Caption</h3><button class="copy" data-target="c-r5" data-label="Copiar caption">Copiar caption</button></div>
+  <pre class="cap" id="c-r5">Scrivi 65 nei commenti e ti diciamo se il Conto Termico 3.0 fa per te.
+
+Fino al 65% a fondo perduto, versato come contributo e non come credito d&#x27;imposta. Lo perdi se hai già una detrazione per lo stesso intervento, se la ditta non ha i requisiti o se mancano documenti, e in caso di contestazione si rischia di restituire il doppio.
+
+Lo spieghiamo con il nostro team a chi vuole fare l&#x27;intervento in regola fin dall&#x27;inizio.
+
+Conto Termico 3.0, incentivi efficienza energetica, contributo a fondo perduto.
+
+#contotermico #efficienzaenergetica #incentivi</pre>
+  <div class="kpi"><b>Palabra clave:</b> 65 · <b>Qué medimos:</b> Comentarios 65 y mensajes de empresas o administradores. Medir en Instagram y en LinkedIn por separado.</div>
+  <div class="check"><b>Antes de publicar:</b> Que un experto en incentivos confirme las 3 causas y la sanción del doble con la norma vigente del Conto Termico 3.0 · Si queréis citar al ponente de Rimini, su nombre y permiso</div>
+</article>
+</section>
+
+<section id="carruseles">
+  <div class="eyebrow">Complemento</div><h2>Carruseles ya diseñados</h2>
+  <p>8 diapositivas cada uno, en PNG 1080×1350, en la carpeta expofin/caroselli/ del repositorio.</p>
+  <div class="covers">
+    <figure><img src="c1.png" alt="Portada: Quanti kWh ti servono?"><figcaption>Vie 11 · calcular la batería con la factura</figcaption></figure>
+    <figure><img src="c2.png" alt="Portada: 15.520 cicli contro 6.550"><figcaption>Vie 18 · el test de durabilidad</figcaption></figure>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="eyebrow">Para las semanas siguientes</div><h2>Banco de ideas</h2>
+  <p>Sacadas de los comentarios, del material que ya tenéis grabado y de lo que funciona en el nicho. Cada una con su gancho y el porqué.</p>
+  <div class="ideas"><div class='idea'><span class='f'>Reel semanal</span><h3>Rispondo ai commenti</h3><span>Leer en pantalla un comentario crítico real y contestarlo en 30 s.</span><q>&quot;Ci avete scritto: «…». Ecco la risposta.&quot;</q><span class='w'>Los comentarios ya son vuestra mayor fuente de preguntas. Convierte a los críticos en contenido.</span></div><div class='idea'><span class='f'>Reel</span><h3>Termocamera</h3><span>Cámara térmica sobre la batería en plena descarga y sobre una LFP con ventiladores.</span><q>&quot;35 gradi nella stanza. Guarda la batteria.&quot;</q><span class='w'>En el vídeo del apagón ya se ve la batería &quot;azul y fría&quot;. Es la prueba visual de &quot;scalda poco&quot;.</span></div><div class='idea'><span class='f'>Reel / carrusel</span><h3>Domani ti staccano la luce?</h3><span>Cómo consultar en la web de e-distribuzione las interrupciones programadas en tu calle.</span><q>&quot;Ti dico come sapere se domani resti senza corrente.&quot;</q><span class='w'>Útil para cualquiera, aunque no compre: es lo que más se guarda y se comparte. Abre el tema del apagón.</span></div><div class='idea'><span class='f'>Reel</span><h3>Alle 13 regali energia</h3><span>Gráfico de la app Expofin de un cliente real: excedente a mediodía y consumo por la noche.</span><q>&quot;Alle 13 il tuo fotovoltaico regala energia. Alle 20 la ricompri.&quot;</q><span class='w'>Forma &quot;dato horario&quot; del nicho (IS ENERGY, 4,4x). Necesita datos reales de la app.</span></div><div class='idea'><span class='f'>Carrusel</span><h3>Quanto dura col blackout?</h3><span>Horas de autonomía con 10 kWh: frigo, luces, router, caldera.</span><q>&quot;10 kWh: quante ore resisti senza rete?&quot;</q><span class='w'>Responde a la duda que deja el reel del apagón. Las cifras de consumo, del técnico.</span></div><div class='idea'><span class='f'>Reel</span><h3>Il cliente racconta</h3><span>Un cliente real explica por qué eligió la batería (ya hay uno en el vídeo &quot;Quanto costa&quot;).</span><q>&quot;Ho scelto questa batteria per un motivo solo.&quot;</q><span class='w'>Prueba social auténtica, frente a los comentarios elogiosos que parecen internos.</span></div><div class='idea'><span class='f'>Reel</span><h3>Condominio</h3><span>Qué puede hacer quien vive en un piso: instalación comunitaria o individual, con Federcondominio.</span><q>&quot;Abiti in condominio? Puoi farlo anche tu.&quot;</q><span class='w'>Pregunta real sin responder en YouTube y partnership ya anunciada.</span></div><div class='idea'><span class='f'>Reel</span><h3>Auto elettrica in garage</h3><span>Recorte de la conferencia &quot;Auto elettriche nelle autorimesse condominiali&quot;.</span><q>&quot;Ricarichi l&#x27;auto in garage condominiale? 3 regole.&quot;</q><span class='w'>Material propio con 479 vistas como vídeo largo. Mismo público: dueños de casa electrificada.</span></div><div class='idea'><span class='f'>Reel corto</span><h3>Silenzio</h3><span>10 segundos con un sonómetro junto a la batería frente a un aparato con ventiladores.</span><q>&quot;Ascolta.&quot;</q><span class='w'>Reel muy corto: se vuelve a ver en bucle. El argumento &quot;sin ventiladores&quot; se demuestra mejor que contarlo.</span></div><div class='idea'><span class='f'>Reel</span><h3>L&#x27;installatore</h3><span>Un instalador certificado cuenta qué le preguntan los clientes y qué responde.</span><q>&quot;Faccio impianti da {{N}} anni. Questa è la domanda che mi fanno tutti.&quot;</q><span class='w'>Atrae a otros instaladores (segunda línea de venta) y da voz técnica independiente.</span></div><div class='idea'><span class='f'>Historias, quiz semanal</span><h3>Mito o verità</h3><span>Sticker de quiz: &quot;Le batterie al litio si possono spegnere con l&#x27;acqua?&quot;</span><q>—</q><span class='w'>El quiz enseña dejando que la gente se equivoque. Material del convegno antincendio.</span></div><div class='idea'><span class='f'>Reels</span><h3>Valenza in 30 secondi</h3><span>Recortes de 30 s de los vídeos de Matteo Valenza, con su permiso y citándole.</span><q>La frase más fuerte de cada vídeo</q><span class='w'>Son vuestros vídeos con más alcance. Recortados ganan una segunda vida en Instagram.</span></div></div>
+</section>
+
+<section id="antes">
+  <div class="eyebrow">Checklist</div><h2>Antes de empezar</h2>
+  <ol class="steps">
+    <li><b>Perfil:</b> nombre “Expofin Batterie Fotovoltaico”, bio nueva, un solo enlace (WhatsApp o formulario corto), historias destacadas Blackout · Prezzi · Installazioni · FAQ · Chi siamo.</li>
+    <li><b>Mensaje técnico:</b> decidir “semi-solida con anodo in grafene” y una sola cifra de ciclos (15.520 al 72 % en el test EFS 314). Corregirlo en la web.</li>
+    <li><b>Comentarios:</b> responder a los 5 clientes pendientes y dejar de comentar desde cuentas del equipo sin identificarse.</li>
+    <li><b>Huecos:</b> rellenar los <code>{{…}}</code> de los guiones con datos reales. Las skills no inventan cifras.</li>
+    <li><b>Respuestas preparadas:</b> un mensaje privado listo para cada palabra clave (BLACKOUT, CONTI, DOVE, 65, KWH, TEST).</li>
+  </ol>
+</section>
+
+<section id="medir">
+  <div class="eyebrow">Después</div><h2>Cómo medimos</h2>
+  <p>A los 7 días de cada reel, una captura de sus estadísticas. Con eso repetimos ig-audit sobre Instagram y decidimos qué ideas del banco van primero.</p>
+  <div class="tbl"><table class="src">
+    <tr><th>Métrica</th><th>Por qué importa</th></tr>
+    <tr><td>Retención a los 3 s</td><td>Dice si el gancho funcionó. Es la nota del gancho.</td></tr>
+    <tr><td>% de alcance a no seguidores</td><td>Dice si el reel salió de vuestra audiencia.</td></tr>
+    <tr><td>Compartidos por alcance</td><td>La señal más fuerte: alguien lo manda a otra persona.</td></tr>
+    <tr><td>Seguidores por alcance</td><td>Si es bajo con mucho alcance, el problema es el perfil, no el reel.</td></tr>
+    <tr><td>Comentarios con la palabra clave</td><td>Contactos reales: cada uno es una conversación de venta.</td></tr>
+  </table></div>
+</section>
+</main>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.target); var txt=el.innerText;
+    var done=function(){b.textContent='Copiado';setTimeout(function(){b.textContent=b.dataset.label},1600)};
+    try{navigator.clipboard.writeText(txt).then(done,function(){sel(el);b.textContent='Seleccionado: copia con Ctrl+C'})}
+    catch(e){sel(el);b.textContent='Seleccionado: copia con Ctrl+C'}
+  });
+});
+function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+</script>

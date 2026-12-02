@@ -15,6 +15,7 @@ las explicaciones, en español.
 | [07-mensaje-tecnico-y-web.md](07-mensaje-tecnico-y-web.md) | — | Cifras contradictorias que hay que unificar y arreglos de la web |
 | [08-historias-semana1.md](08-historias-semana1.md) | `ig-story` | Historias de cada día de la semana 1, con stickers y qué hacer con las respuestas |
 | [caroselli/](caroselli/) | `ig-carousel` | 2 carruseles en PNG 1080×1350 listos para subir, con su caption |
+| [piano-reel.html](piano-reel.html) | todas | **El documento para presentar:** los 5 reels con por qué, cómo, guion, caption, calendario y banco de ideas (se regenera con `strumenti/build_piano.py`) |
 | [voice.md](voice.md) | — | Borrador de la "voz" de Expofin para que las skills escriban como vosotros |
 | `dati/` | — | Los datos crudos (TSV) que usé |
 
