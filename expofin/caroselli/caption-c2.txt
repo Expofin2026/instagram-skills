@@ -1,0 +1,11 @@
+15.520 cicli contro 6.550. Stesso test, due celle da 314 Ah.
+
+Una batteria si consuma a ogni carica e scarica. Nel test di durata la cella LFP è arrivata al 71,85% di capacità dopo 6.550 cicli; la nostra cella semi-solida al 72,23% dopo 15.520.
+
+Il motivo: parte dell'elettrolita è in gel e l'anodo è in grafite e grafene, quindi scalda meno e si formano meno dendriti.
+
+Scrivi TEST nei commenti e ti mandiamo il documento completo.
+
+Batteria semi-solida, cicli batteria fotovoltaico, durata accumulo.
+
+#batteriasemisolida #fotovoltaico #accumuloenergetico

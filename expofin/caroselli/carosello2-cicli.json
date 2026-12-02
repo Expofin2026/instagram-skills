@@ -1,0 +1,67 @@
+{
+ "name": "carosello2-cicli",
+ "slides": [
+  {
+   "kind": "cover",
+   "h": "15.520 CICLI CONTRO 6.550",
+   "p": "Stesso test, due celle. Cosa cambia per la batteria di casa tua."
+  },
+  {
+   "kind": "stake",
+   "h": "Una batteria si consuma",
+   "p": "Ogni carica e scarica la invecchia un po'. Per questo conta quante volte regge, non solo quanto costa."
+  },
+  {
+   "kind": "step",
+   "n": "1",
+   "h": "Il test",
+   "p": "Due celle da 314 Ah: una LFP tradizionale e una semi-solida (EFS 314). Cicli finché la capacità scende intorno al 72%."
+  },
+  {
+   "kind": "big",
+   "h": "LFP",
+   "big": "6.550",
+   "p": "cicli · capacità residua 71,85%"
+  },
+  {
+   "kind": "big",
+   "h": "Semi-solida",
+   "big": "15.520",
+   "p": "cicli · capacità residua 72,23%"
+  },
+  {
+   "kind": "step",
+   "n": "?",
+   "h": "Perché dura di più",
+   "p": "Parte dell'elettrolita è in gel e l'anodo è in grafite e grafene: scalda meno, si formano meno dendriti."
+  },
+  {
+   "kind": "table",
+   "h": "In breve",
+   "rows": [
+    [
+     "",
+     "Cicli al 72%"
+    ],
+    [
+     "Cella LFP",
+     "6.550"
+    ],
+    [
+     "Cella semi-solida",
+     "15.520"
+    ],
+    [
+     "Differenza",
+     "2,4 volte"
+    ]
+   ],
+   "p": "Fonte: documento di test EFS 314, pagina 6."
+  },
+  {
+   "kind": "cta",
+   "h": "Scrivi TEST nei commenti",
+   "p": "e ti mandiamo il documento completo del test."
+  }
+ ]
+}

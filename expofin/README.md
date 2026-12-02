@@ -13,6 +13,8 @@ las explicaciones, en español.
 | [05-respuestas-comentarios.md](05-respuestas-comentarios.md) | `ig-reply` | Respuestas a los comentarios reales sin contestar |
 | [06-plan-2-semanas.md](06-plan-2-semanas.md) | `ig-plan` | Qué publicar cada día durante 2 semanas |
 | [07-mensaje-tecnico-y-web.md](07-mensaje-tecnico-y-web.md) | — | Cifras contradictorias que hay que unificar y arreglos de la web |
+| [08-historias-semana1.md](08-historias-semana1.md) | `ig-story` | Historias de cada día de la semana 1, con stickers y qué hacer con las respuestas |
+| [caroselli/](caroselli/) | `ig-carousel` | 2 carruseles en PNG 1080×1350 listos para subir, con su caption |
 | [voice.md](voice.md) | — | Borrador de la "voz" de Expofin para que las skills escriban como vosotros |
 | `dati/` | — | Los datos crudos (TSV) que usé |
 

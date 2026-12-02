@@ -1,0 +1,71 @@
+{
+ "name": "carosello1-kwh",
+ "slides": [
+  {
+   "kind": "cover",
+   "h": "QUANTI kWh TI SERVONO?",
+   "p": "Il conto della batteria in 3 passaggi, con la tua bolletta in mano."
+  },
+  {
+   "kind": "stake",
+   "h": "Troppo piccola o troppo grande?",
+   "p": "Troppo piccola: la sera ricompri energia dalla rete. Troppo grande: hai pagato kWh che non userai mai."
+  },
+  {
+   "kind": "step",
+   "n": "1",
+   "h": "Prendi la bolletta",
+   "p": "Cerca il consumo annuo in kWh. Esempio: 4.500 kWh all'anno."
+  },
+  {
+   "kind": "step",
+   "n": "2",
+   "h": "Dividi per 365",
+   "p": "4.500 ÷ 365 = 12,3 kWh al giorno."
+  },
+  {
+   "kind": "step",
+   "n": "3",
+   "h": "Conta sera e notte",
+   "p": "Di solito circa metà dei consumi arriva quando il sole non c'è. 12,3 × 0,5 ≈ 6 kWh."
+  },
+  {
+   "kind": "step",
+   "n": "+",
+   "h": "Vuoi anche il backup?",
+   "p": "Aggiungi quello che deve restare acceso in un blackout: frigo, luci, caldaia, router."
+  },
+  {
+   "kind": "table",
+   "h": "Il conto, già fatto",
+   "rows": [
+    [
+     "Consumo annuo",
+     "Batteria indicativa"
+    ],
+    [
+     "3.000 kWh",
+     "≈ 4 kWh"
+    ],
+    [
+     "4.500 kWh",
+     "≈ 6 kWh"
+    ],
+    [
+     "6.000 kWh",
+     "≈ 8 kWh"
+    ],
+    [
+     "8.000 kWh",
+     "≈ 11 kWh"
+    ]
+   ],
+   "p": "Stima orientativa. Il dimensionamento vero si fa sui tuoi orari di consumo."
+  },
+  {
+   "kind": "cta",
+   "h": "Scrivi KWH nei commenti",
+   "p": "con il tuo consumo annuo: ti diciamo la taglia giusta per casa tua."
+  }
+ ]
+}

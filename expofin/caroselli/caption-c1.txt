@@ -1,0 +1,11 @@
+Quanta batteria serve davvero a casa tua? Bastano la bolletta e una divisione.
+
+Prendi il consumo annuo in kWh, dividilo per 365 e conta la parte che usi quando il sole non c'è: di solito circa metà. Con 4.500 kWh all'anno escono circa 6 kWh.
+
+Se vuoi anche il backup in caso di blackout, aggiungi frigo, luci, caldaia e router.
+
+Scrivi KWH nei commenti con il tuo consumo annuo e ti diciamo la taglia giusta.
+
+Batteria fotovoltaico, dimensionamento accumulo, quanti kWh di batteria.
+
+#fotovoltaico #accumuloenergetico #batteriafotovoltaico
