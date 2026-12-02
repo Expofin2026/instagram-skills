@@ -1,0 +1,12 @@
+Il prezzo che nessuno dice: 16-18 mila euro.
+Chiavi in mano: 6,5 kWp e batteria da 10 kWh.
+Pratiche e allaccio compresi.
+Ci avete scritto: troppo. Facciamo i conti.
+Cella al litio LFP, nel test: 6.550 cicli.
+La nostra cella, stesso test: 15.520 cicli.
+Stessa capacità residua: 72%.
+Più del doppio dei cicli.
+Quindi la domanda giusta non è quanto costa all'inizio, ma quanto ti costa ogni volta che la carichi e la scarichi.
+{{prezzo batteria}} diviso 15.520: {{euro}} a ciclo.
+Vuoi il conto sui tuoi consumi? Scrivi CONTI.
+Poi decidi tu se il prezzo è troppo.

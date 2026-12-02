@@ -1,0 +1,9 @@
+Scrivi BLACKOUT nei commenti e ti diciamo quanti kWh servono per tenere accesa casa tua.
+
+Il 14 ottobre e-distribuzione ha staccato la corrente in tutta la via per lavori. In questa casa nessuno se n'è accorto: due batterie da 10 kWh con fotovoltaico, backup automatico.
+
+Batteria per fotovoltaico semi-solida con anodo in grafene, di Expofin. Niente ventole, temperatura bassa, pensata per durare.
+
+Accumulo fotovoltaico, backup per blackout, batteria per casa.
+
+#fotovoltaico #accumuloenergetico #blackout
